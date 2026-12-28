@@ -16,7 +16,7 @@ export const TopBar = component$<TopBarProps>(({ boards, currentId, dialogOpen }
       href="/"
       prefetch={false}
       aria-label="ikanban, all boards"
-      class="flex shrink-0 items-center bg-ink px-4 font-display text-xl text-white focus-visible:outline-white focus-visible:-outline-offset-8 sm:px-8"
+      class="flex shrink-0 items-center bg-ink px-4 font-display text-lg text-white focus-visible:outline-white focus-visible:-outline-offset-8 sm:px-8"
     >
       <Logo class="mr-2 size-8" />
       ikanban

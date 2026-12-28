@@ -194,10 +194,10 @@ importers:
       '@atlaskit/pragmatic-drag-and-drop-hitbox':
         specifier: ^3.0.1
         version: 3.0.1
-      '@fontsource-variable/space-grotesk':
+      '@fontsource-variable/outfit':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/archivo-black':
+      '@fontsource-variable/unbounded':
         specifier: ^6.0.0
         version: 6.0.0
       dexie:
@@ -480,11 +480,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/space-grotesk@6.0.0':
-    resolution: {integrity: sha512-yG/uFNahCBQBuT+j34AqiuaOk5IJvxO50+SILQeRfqmhYdWlUGsrbDBLv2//xRckBNsjYnVAZV7PVGrulejcmA==}
+  '@fontsource-variable/outfit@6.0.0':
+    resolution: {integrity: sha512-hwzsy4fgMO65Rmb3brRQT2LE3EhrgPX7iK+gHWy/hoqcOCPSWXjHmKgtbR0Of690AaCdJ8p0WN6NxHqRHr1T9A==}
 
-  '@fontsource/archivo-black@6.0.0':
-    resolution: {integrity: sha512-cdJsNTgvP6RExNDE3mAhrbZ4sGH6a4ohMViL/AOSGJZdeph7xAAyjRkNthtAR2NRvAhhxnPDa8Mv9hJZe6UxTA==}
+  '@fontsource-variable/unbounded@6.0.0':
+    resolution: {integrity: sha512-yL+OCHABv0jQY1VloRhqGdcv2TO+Pq2/U3v84OffqC1Ry9ii4HAq0Oez+idc4Rx2CK3o4d+JZdAhZpgBpGF1tg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2615,9 +2615,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/space-grotesk@6.0.0': {}
+  '@fontsource-variable/outfit@6.0.0': {}
 
-  '@fontsource/archivo-black@6.0.0': {}
+  '@fontsource-variable/unbounded@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 

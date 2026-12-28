@@ -59,7 +59,7 @@ export const BoardDialog = component$<BoardDialogProps>((props) => {
       class="surface m-auto w-[min(30rem,calc(100vw-2.5rem))] border-4 border-ink p-5 shadow-hard-lg backdrop:bg-ink/60 sm:p-6"
     >
       <form preventdefault:submit onSubmit$={submit} noValidate class="grid gap-5">
-        <h2 id={`${props.id}-title`} class="font-display text-3xl">
+        <h2 id={`${props.id}-title`} class="font-display text-2xl">
           {props.title}
         </h2>
         <div>

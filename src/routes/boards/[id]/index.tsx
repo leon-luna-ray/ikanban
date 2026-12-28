@@ -4,6 +4,7 @@ import { AddForm } from '~/components/add-form';
 import { BoardHeader } from '~/components/board-header';
 import { ColumnItem } from '~/components/column';
 import { Footer } from '~/components/footer';
+import { Loading } from '~/components/loading';
 import { NewBoardDialog } from '~/components/new-board-dialog';
 import { TopBar } from '~/components/top-bar';
 import { addColumn, BoardContext, type BoardState, emptyBoardState, loadBoard } from '~/lib/board-state';
@@ -46,10 +47,10 @@ export default component$(() => {
     return (
       <main class="grid min-h-dvh place-content-center gap-4 px-5 text-center">
         {state.status === 'loading' ? (
-          <p class="appear-late font-medium">Opening your board…</p>
+          <Loading text="Opening your board…" />
         ) : (
           <>
-            <h1 class="font-display text-3xl">
+            <h1 class="font-display text-2xl">
               {state.status === 'missing' ? 'This board isn’t in this browser' : 'This board could not be opened'}
             </h1>
             <p class="max-w-md text-lg">
