@@ -2,6 +2,7 @@ import { component$, useSignal, useVisibleTask$ } from '@qwik.dev/core';
 import type { DocumentHead } from '@qwik.dev/router';
 import { BoardTile } from '~/components/board-tile';
 import { Footer } from '~/components/footer';
+import { Loading } from '~/components/loading';
 import { NewBoardDialog } from '~/components/new-board-dialog';
 import { TopBar } from '~/components/top-bar';
 import { getRepository } from '~/data';
@@ -41,10 +42,10 @@ export default component$(() => {
             Your boards could not be opened. This browser may be blocking storage, which can happen in private windows.
           </p>
         ) : !boards.value ? (
-          <p class="appear-late text-lg font-medium">Loading your boards…</p>
+          <Loading text="Loading your boards…" />
         ) : boards.value.length === 0 ? (
           <section class="appear surface border-4 border-ink p-6 shadow-hard-lg sm:p-12">
-            <h1 class="font-display text-4xl leading-none tracking-tight sm:text-7xl">Make your first board</h1>
+            <h1 class="font-display text-3xl leading-tight sm:text-6xl">Make your first board</h1>
             <p class="mt-5 mb-8 max-w-lg text-lg font-medium">
               Name it, pick a color, then add columns and cards. Everything is saved in this browser.
             </p>
@@ -54,7 +55,7 @@ export default component$(() => {
           </section>
         ) : (
           <>
-            <h1 class="mb-8 font-display text-4xl tracking-tight sm:text-6xl">Your boards</h1>
+            <h1 class="mb-8 font-display text-3xl sm:text-5xl">Your boards</h1>
             <ul class="appear grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {boards.value.map((board) => (
                 <li key={board.id} class="grid">

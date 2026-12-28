@@ -74,7 +74,7 @@ export const ColumnItem = component$<{ column: Column; index: number }>(({ colum
           ) : (
             <h2
               id={`column-${column.id}`}
-              class="min-w-0 flex-1 truncate py-1 font-display text-2xl"
+              class="min-w-0 flex-1 truncate py-1 font-display text-xl"
               onClick$={() => (editing.value = true)}
             >
               {column.name}

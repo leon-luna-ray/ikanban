@@ -7,7 +7,7 @@ export const BoardTile = component$<{ board: Board }>(({ board }) => (
   <Link
     href={`/boards/${board.id}/`}
     prefetch={false}
-    class="on-board press flex h-40 items-end border-4 border-ink p-4 font-display text-2xl leading-tight shadow-hard-lg hover:shadow-[10px_10px_0_var(--color-ink)]"
+    class="on-board press flex h-40 items-end border-4 border-ink p-4 font-display text-xl leading-tight shadow-hard-lg hover:shadow-[10px_10px_0_var(--color-ink)]"
     style={boardStyle(board.color)}
   >
     <span class="line-clamp-3 wrap-anywhere">{board.name}</span>

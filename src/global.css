@@ -1,17 +1,17 @@
 @import "tailwindcss";
-@import "@fontsource-variable/space-grotesk";
-@import "@fontsource/archivo-black";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/unbounded";
 
 @theme {
-  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded Variable", "Arial Black", sans-serif;
   --color-ink: #111;
   --color-ink-soft: light-dark(#454545, #b9bac1);
   --color-page: light-dark(#e9eaec, #2b2c31);
   --color-surface: light-dark(#fff, #17181b);
   --color-text: light-dark(#111, #f4f4f5);
   --color-edge: light-dark(#111, #8d9099);
-  --color-brand: #35d9cb;
+  --color-brand: #c6e04b;
   --color-danger: light-dark(#b3200f, #ff9a8a);
   --shadow-hard-sm: 3px 3px 0 var(--color-ink);
   --shadow-hard: 4px 4px 0 var(--color-ink);
@@ -52,6 +52,10 @@
 }
 
 @layer components {
+  .font-display {
+    @apply font-extrabold tracking-tight;
+  }
+
   /* Fades and rises when it is added to the page */
   .appear {
     transition:
@@ -67,6 +71,11 @@
   /* Loading text, held back so a quick load doesn't flash it */
   .appear-late {
     animation: appear-late 150ms 250ms both;
+  }
+
+  /* Hidden from the keyboard and screen readers too, until loading has clearly stalled */
+  .appear-stuck {
+    animation: appear-stuck 1ms 6s both;
   }
 
   /* White boxes, dark in the dark theme */
@@ -114,6 +123,12 @@
 
   .menu-item {
     @apply block min-h-10 w-full px-3 py-2 text-left text-base font-medium hover:bg-brand hover:text-ink disabled:text-ink-soft/70 disabled:hover:bg-transparent disabled:hover:text-ink-soft/70;
+  }
+}
+
+@keyframes appear-stuck {
+  from {
+    visibility: hidden;
   }
 }
 

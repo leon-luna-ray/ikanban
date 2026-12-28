@@ -12,7 +12,7 @@ export const BoardHeader = component$(() => {
 
   return (
     <div class="on-board flex items-center gap-4 border-b-3 border-ink px-5 py-4 transition-colors duration-200 sm:px-10 sm:py-5">
-      <h1 class="min-w-0 flex-1 truncate pb-1 font-display text-3xl tracking-tight sm:text-5xl lg:text-6xl">
+      <h1 class="min-w-0 flex-1 truncate pb-1 font-display text-2xl sm:text-4xl lg:text-5xl">
         {board.name}
       </h1>
       <button type="button" class="btn btn-box press shrink-0" onClick$={() => (settingsOpen.value = true)}>
