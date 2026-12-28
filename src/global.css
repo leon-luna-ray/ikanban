@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/archivo-black";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --color-ink: #111;
+  --color-ink-soft: light-dark(#454545, #b9bac1);
+  --color-page: light-dark(#e9eaec, #2b2c31);
+  --color-surface: light-dark(#fff, #17181b);
+  --color-text: light-dark(#111, #f4f4f5);
+  --color-edge: light-dark(#111, #8d9099);
+  --color-brand: #35d9cb;
+  --color-danger: light-dark(#b3200f, #ff9a8a);
+  --shadow-hard-sm: 3px 3px 0 var(--color-ink);
+  --shadow-hard: 4px 4px 0 var(--color-ink);
+  --shadow-hard-lg: 8px 8px 0 var(--color-ink);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --focus: var(--color-text);
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-page font-sans text-text antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* White boxes, dark in the dark theme */
+  .surface {
+    @apply bg-surface text-text;
+    --focus: var(--color-text);
+  }
+
+  /* Bright color blocks look the same in both themes */
+  .on-color {
+    @apply text-ink;
+    --focus: var(--color-ink);
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center px-4 text-base font-bold;
+  }
+
+  .btn-box {
+    @apply border-3 border-ink bg-surface text-text shadow-hard;
+  }
+
+  .btn-ink {
+    @apply border-3 border-text bg-text text-surface;
+  }
+
+  .btn-quiet {
+    @apply underline-offset-4 hover:underline;
+  }
+
+  /* Lifts under the pointer and drops onto its shadow when pressed */
+  .press {
+    @apply transition-[translate,box-shadow] duration-100 hover:-translate-0.5 hover:shadow-[6px_6px_0_var(--color-ink)] active:translate-1 active:shadow-none;
+  }
+
+  .field {
+    @apply w-full border-3 border-edge bg-surface px-3 py-2 text-base font-medium text-text placeholder:text-ink-soft;
+  }
+
+  .menu-item {
+    @apply block min-h-10 w-full px-3 py-2 text-left text-base font-medium hover:bg-brand hover:text-ink disabled:text-ink-soft/70 disabled:hover:bg-transparent disabled:hover:text-ink-soft/70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

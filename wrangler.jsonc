@@ -1,0 +1,25 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "ikanban",
+	"main": "./dist/_worker.js",
+	"compatibility_date": "2026-12-17",
+	"compatibility_flags": ["nodejs_compat"],
+	"routes": [
+		{
+			"pattern": "ikanban.rayluna.app",
+			"custom_domain": true
+		}
+	],
+	"workers_dev": true,
+	"preview_urls": false,
+	"assets": {
+		// Qwik's Cloudflare middleware reads env.ASSETS
+		"binding": "ASSETS",
+		"directory": "./dist"
+	},
+	"observability": {
+		"logs": {
+			"enabled": true
+		}
+	}
+}

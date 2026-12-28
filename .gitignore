@@ -1,0 +1,11 @@
+/dist
+/server
+/tmp
+node_modules
+.wrangler/
+.env
+.dev.vars
+*.local
+*.log
+*.tsbuildinfo
+.DS_Store
