@@ -74,7 +74,7 @@ ikanban/
 ├── src/
 │   ├── components/    # Dialogs, columns, cards and menus
 │   ├── data/          # Types, database and repository
-│   ├── lib/           # Board state, ordering, drag and drop, colors, theme
+│   ├── lib/           # Board state, ordering, drag and drop, motion, colors, theme
 │   └── routes/        # Boards page and board page
 ├── adapters/          # Cloudflare build
 ├── docs/images/       # README images

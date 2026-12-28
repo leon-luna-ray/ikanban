@@ -34,7 +34,7 @@ export const CardItem = component$<CardProps>(({ card, index, count }) => {
   });
 
   return (
-    <li ref={slot} class="relative py-1.5 pr-1">
+    <li ref={slot} data-card={card.id} class="relative py-1.5 pr-1">
       {edge.value && (
         <span
           aria-hidden="true"
@@ -46,7 +46,7 @@ export const CardItem = component$<CardProps>(({ card, index, count }) => {
       )}
       <article
         ref={box}
-        class={['surface flex items-start gap-1 border-3 border-ink p-1 shadow-hard', dragging.value && 'opacity-40']}
+        class={['surface flex items-start gap-1 border-3 border-ink p-1 shadow-hard transition-opacity', dragging.value && 'opacity-40']}
       >
         {editing.value ? (
           <InlineEdit

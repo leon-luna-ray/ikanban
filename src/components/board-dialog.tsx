@@ -1,6 +1,6 @@
 import { $, component$, type QRL, type Signal, useSignal, useVisibleTask$ } from '@qwik.dev/core';
 import type { BoardInput } from '~/data/repository';
-import { type ColorKey, DEFAULT_COLOR } from '~/lib/colors';
+import { type BoardColor, DEFAULT_COLOR } from '~/lib/colors';
 import { ColorPicker } from './color-picker';
 
 interface BoardDialogProps {
@@ -17,7 +17,7 @@ interface BoardDialogProps {
 export const BoardDialog = component$<BoardDialogProps>((props) => {
   const dialog = useSignal<HTMLDialogElement>();
   const name = useSignal('');
-  const color = useSignal<ColorKey>(DEFAULT_COLOR);
+  const color = useSignal<BoardColor>(DEFAULT_COLOR);
   const error = useSignal('');
 
   // A closed dialog is never "visible", so the default strategy would not run this

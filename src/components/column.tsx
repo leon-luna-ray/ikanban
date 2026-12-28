@@ -40,6 +40,7 @@ export const ColumnItem = component$<{ column: Column; index: number }>(({ colum
   return (
     <li
       ref={slot}
+      data-column={column.id}
       class="relative flex h-full w-[85vw] max-w-80 shrink-0 snap-center flex-col px-3 sm:w-84 sm:max-w-none"
     >
       {edge.value && (
@@ -55,7 +56,7 @@ export const ColumnItem = component$<{ column: Column; index: number }>(({ colum
         ref={box}
         aria-labelledby={`column-${column.id}`}
         class={[
-          'on-color flex max-h-[calc(100%-0.5rem)] min-h-0 flex-col border-4 border-ink p-3 pr-2 shadow-hard-lg',
+          'on-color flex max-h-[calc(100%-0.5rem)] min-h-0 flex-col border-4 border-ink p-3 pr-2 shadow-hard-lg transition-opacity',
           dragging.value && 'opacity-40',
         ]}
         style={{ backgroundColor: columnHex(state.board!.color, state.columns, column.id) }}

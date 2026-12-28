@@ -7,7 +7,7 @@ import { Footer } from '~/components/footer';
 import { NewBoardDialog } from '~/components/new-board-dialog';
 import { TopBar } from '~/components/top-bar';
 import { addColumn, BoardContext, type BoardState, emptyBoardState, loadBoard } from '~/lib/board-state';
-import { colorHex } from '~/lib/colors';
+import { boardStyle } from '~/lib/colors';
 import { setupBoard } from '~/lib/dnd';
 
 export default component$(() => {
@@ -46,7 +46,7 @@ export default component$(() => {
     return (
       <main class="grid min-h-dvh place-content-center gap-4 px-5 text-center">
         {state.status === 'loading' ? (
-          <p class="font-medium">Opening your board…</p>
+          <p class="appear-late font-medium">Opening your board…</p>
         ) : (
           <>
             <h1 class="font-display text-3xl">
@@ -69,7 +69,7 @@ export default component$(() => {
   const { board } = state;
 
   return (
-    <div class="flex h-dvh flex-col" style={{ '--board': colorHex(board.color) }}>
+    <div class="flex h-dvh flex-col" style={boardStyle(board.color)}>
       <TopBar
         boards={state.boards.map(({ id, name }) => ({ id, name: id === board.id ? board.name : name }))}
         currentId={board.id}
@@ -80,14 +80,14 @@ export default component$(() => {
         <ol
           ref={scroller}
           class={[
-            'flex min-h-0 flex-1 items-start overflow-x-auto px-2 pt-5 pb-4 sm:px-7',
+            'appear flex min-h-0 flex-1 items-start overflow-x-auto px-2 pt-5 pb-4 sm:px-7',
             !state.dragging && 'max-sm:snap-x max-sm:snap-mandatory',
           ]}
         >
           {state.columns.map((column, index) => (
             <ColumnItem key={column.id} column={column} index={index} />
           ))}
-          <li key="add-column" class="w-[85vw] max-w-80 shrink-0 snap-center px-3 sm:w-84 sm:max-w-none">
+          <li key="add-column" data-column="add" class="w-[85vw] max-w-80 shrink-0 snap-center px-3 sm:w-84 sm:max-w-none">
             <AddForm
               id="column"
               openLabel="Add a column"
@@ -106,7 +106,7 @@ export default component$(() => {
         {state.error && (
           <div
             role="alert"
-            class="surface fixed inset-x-4 bottom-16 mx-auto flex max-w-md items-center gap-3 border-3 border-ink py-2 pr-2 pl-4 font-medium shadow-hard"
+            class="appear surface fixed inset-x-4 bottom-16 mx-auto flex max-w-md items-center gap-3 border-3 border-ink py-2 pr-2 pl-4 font-medium shadow-hard"
           >
             <span class="flex-1">{state.error}</span>
             <button type="button" class="btn btn-quiet px-3" onClick$={() => (state.error = '')}>

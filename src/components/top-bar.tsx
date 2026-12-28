@@ -31,7 +31,7 @@ export const TopBar = component$<TopBarProps>(({ boards, currentId, dialogOpen }
               aria-current={board.id === currentId ? 'page' : undefined}
               class={[
                 'flex items-center px-5 focus-visible:-outline-offset-6',
-                board.id === currentId ? 'on-color bg-(--board) font-bold' : 'font-medium hover:bg-current/10',
+                board.id === currentId ? 'on-board font-bold' : 'font-medium hover:bg-current/10',
               ]}
             >
               <span class="max-w-48 truncate">{board.name}</span>

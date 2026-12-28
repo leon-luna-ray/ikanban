@@ -14,7 +14,7 @@ const found = <T>(row: T | undefined, kind: string): T => {
 };
 
 export class DexieBoardRepository implements BoardRepository {
-  constructor(private db: IkanbanDb = createDb()) {}
+  constructor(private db: IkanbanDb = createDb()) { }
 
   private getUser(): Promise<User> {
     return this.db.transaction('rw', this.db.users, async () => {

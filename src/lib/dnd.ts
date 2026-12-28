@@ -110,14 +110,15 @@ export const setupBoard = (state: BoardState, scroller: HTMLElement) =>
         const targetId = target.data.id as string;
 
         if (source.data.type === 'column') {
-          void moveColumn(state, id, dropIndex(id, state.columns, targetId, sideOf(target.data)));
+          void moveColumn(state, id, dropIndex(id, state.columns, targetId, sideOf(target.data)), true);
         } else if (target.data.type === 'column') {
           const others = cardsIn(state, targetId).filter((card) => card.id !== id);
-          void moveCard(state, id, targetId, others.length);
+          void moveCard(state, id, targetId, others.length, true);
         } else {
           const columnId = state.cards.find((card) => card.id === targetId)?.columnId;
           if (!columnId) return;
-          void moveCard(state, id, columnId, dropIndex(id, cardsIn(state, columnId), targetId, sideOf(target.data)));
+          const index = dropIndex(id, cardsIn(state, columnId), targetId, sideOf(target.data));
+          void moveCard(state, id, columnId, index, true);
         }
       },
     }),

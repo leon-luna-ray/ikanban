@@ -2,6 +2,7 @@ import { createContextId } from '@qwik.dev/core';
 import { getRepository } from '~/data';
 import type { BoardInput } from '~/data/repository';
 import type { Board, BoardDetail, Card, Column } from '~/data/types';
+import { glide } from './motion';
 import { positionsFor, sortByPosition } from './ordering';
 
 export interface BoardState {
@@ -96,7 +97,7 @@ export const editBoard = (state: BoardState, input: BoardInput) =>
 export const addColumn = (state: BoardState, name: string) =>
   add(state, async () => {
     const column = await getRepository().createColumn(state.board!.id, name);
-    state.columns = [...state.columns, column];
+    glide('column', () => (state.columns = [...state.columns, column]));
   });
 
 export const renameColumn = (state: BoardState, id: string, name: string) =>
@@ -106,13 +107,18 @@ export const renameColumn = (state: BoardState, id: string, name: string) =>
     () => getRepository().renameColumn(id, name),
   );
 
-export const moveColumn = (state: BoardState, id: string, index: number) => {
+export const moveColumn = (state: BoardState, id: string, index: number, dropped = false) => {
   const from = state.columns.findIndex((column) => column.id === id);
   if (from === -1 || from === index) return;
   state.announcement = `${state.columns[from]!.name} moved to position ${index + 1} of ${state.columns.length}`;
   return save(
     state,
-    () => (state.columns = withPositions(state.columns, positionsFor(id, state.columns, index))),
+    () =>
+      glide(
+        'column',
+        () => (state.columns = withPositions(state.columns, positionsFor(id, state.columns, index))),
+        dropped ? id : undefined,
+      ),
     () => getRepository().moveColumn(id, index),
   );
 };
@@ -120,17 +126,18 @@ export const moveColumn = (state: BoardState, id: string, index: number) => {
 export const deleteColumn = (state: BoardState, id: string) =>
   save(
     state,
-    () => {
-      state.columns = state.columns.filter((column) => column.id !== id);
-      state.cards = state.cards.filter((card) => card.columnId !== id);
-    },
+    () =>
+      glide('column', () => {
+        state.columns = state.columns.filter((column) => column.id !== id);
+        state.cards = state.cards.filter((card) => card.columnId !== id);
+      }),
     () => getRepository().deleteColumn(id),
   );
 
 export const addCard = (state: BoardState, columnId: string, text: string) =>
   add(state, async () => {
     const card = await getRepository().createCard(columnId, text);
-    state.cards = [...state.cards, card];
+    glide('card', () => (state.cards = [...state.cards, card]));
   });
 
 export const editCard = (state: BoardState, id: string, text: string) =>
@@ -140,7 +147,7 @@ export const editCard = (state: BoardState, id: string, text: string) =>
     () => getRepository().updateCard(id, text),
   );
 
-export const moveCard = (state: BoardState, id: string, columnId: string, index: number) => {
+export const moveCard = (state: BoardState, id: string, columnId: string, index: number, dropped = false) => {
   const card = state.cards.find((item) => item.id === id);
   const column = state.columns.find((item) => item.id === columnId);
   if (!card || !column) return;
@@ -149,10 +156,15 @@ export const moveCard = (state: BoardState, id: string, columnId: string, index:
   state.announcement = `Card moved to ${column.name}, position ${index + 1}`;
   return save(
     state,
-    () => {
-      const moved = state.cards.map((item) => (item.id === id ? { ...item, columnId } : item));
-      state.cards = withPositions(moved, positionsFor(id, siblings, index));
-    },
+    () =>
+      glide(
+        'card',
+        () => {
+          const moved = state.cards.map((item) => (item.id === id ? { ...item, columnId } : item));
+          state.cards = withPositions(moved, positionsFor(id, siblings, index));
+        },
+        dropped || card.columnId !== columnId ? id : undefined,
+      ),
     () => getRepository().moveCard(id, columnId, index),
   );
 };
@@ -160,6 +172,6 @@ export const moveCard = (state: BoardState, id: string, columnId: string, index:
 export const deleteCard = (state: BoardState, id: string) =>
   save(
     state,
-    () => (state.cards = state.cards.filter((card) => card.id !== id)),
+    () => glide('card', () => (state.cards = state.cards.filter((card) => card.id !== id))),
     () => getRepository().deleteCard(id),
   );

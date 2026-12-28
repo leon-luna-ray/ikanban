@@ -41,9 +41,9 @@ export default component$(() => {
             Your boards could not be opened. This browser may be blocking storage, which can happen in private windows.
           </p>
         ) : !boards.value ? (
-          <p class="text-lg font-medium">Loading your boards…</p>
+          <p class="appear-late text-lg font-medium">Loading your boards…</p>
         ) : boards.value.length === 0 ? (
-          <section class="surface border-4 border-ink p-6 shadow-hard-lg sm:p-12">
+          <section class="appear surface border-4 border-ink p-6 shadow-hard-lg sm:p-12">
             <h1 class="font-display text-4xl leading-none tracking-tight sm:text-7xl">Make your first board</h1>
             <p class="mt-5 mb-8 max-w-lg text-lg font-medium">
               Name it, pick a color, then add columns and cards. Everything is saved in this browser.
@@ -55,7 +55,7 @@ export default component$(() => {
         ) : (
           <>
             <h1 class="mb-8 font-display text-4xl tracking-tight sm:text-6xl">Your boards</h1>
-            <ul class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="appear grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {boards.value.map((board) => (
                 <li key={board.id} class="grid">
                   <BoardTile board={board} />
