@@ -1,4 +1,4 @@
-import type { ColorKey } from '~/lib/colors';
+import type { BoardColor } from '~/lib/colors';
 
 interface Row {
   id: string;
@@ -14,7 +14,7 @@ export interface User extends Row {
 export interface Board extends Row {
   ownerId: string;
   name: string;
-  color: ColorKey;
+  color: BoardColor;
   position: string;
 }
 

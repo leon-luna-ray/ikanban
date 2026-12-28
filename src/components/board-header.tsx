@@ -11,7 +11,7 @@ export const BoardHeader = component$(() => {
   const board = state.board!;
 
   return (
-    <div class="on-color flex items-center gap-4 border-b-3 border-ink bg-(--board) px-5 py-4 sm:px-10 sm:py-5">
+    <div class="on-board flex items-center gap-4 border-b-3 border-ink px-5 py-4 transition-colors duration-200 sm:px-10 sm:py-5">
       <h1 class="min-w-0 flex-1 truncate pb-1 font-display text-3xl tracking-tight sm:text-5xl lg:text-6xl">
         {board.name}
       </h1>

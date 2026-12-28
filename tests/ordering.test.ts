@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COLOR_KEYS, COLORS, columnHex } from '~/lib/colors';
+import { COLOR_KEYS, COLORS, colorHex, columnHex, textOn } from '~/lib/colors';
 import { dropIndex, positionsFor, sortByPosition } from '~/lib/ordering';
 
 const list = [
@@ -67,5 +67,11 @@ describe('board colors', () => {
 
   it.each(COLOR_KEYS)('%s keeps black text readable', (key) => {
     expect((luminance(COLORS[key].hex) + 0.05) / (luminance('#111111') + 0.05)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('uses a custom color as it is, with text that can be read on it', () => {
+    expect(colorHex('#143d59')).toBe('#143d59');
+    expect(textOn('#143d59')).toBe('#fff');
+    expect(textOn('#ffe0d0')).toBe('#111');
   });
 });

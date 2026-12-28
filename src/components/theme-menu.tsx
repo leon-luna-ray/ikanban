@@ -1,4 +1,5 @@
 import { component$, useSignal, useVisibleTask$ } from '@qwik.dev/core';
+import { crossfade } from '~/lib/motion';
 import { currentTheme, setTheme, type Theme } from '~/lib/theme';
 
 const OPTIONS: { value: Theme; label: string; icon: string }[] = [
@@ -54,7 +55,7 @@ export const ThemeMenu = component$(() => {
             aria-pressed={theme.value === value}
             class={['menu-item flex items-center gap-3', theme.value === value && 'bg-brand on-color font-bold']}
             onClick$={() => {
-              setTheme(value);
+              crossfade(() => setTheme(value));
               theme.value = value;
             }}
           >

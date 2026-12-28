@@ -71,7 +71,7 @@ export const AddForm = component$<AddFormProps>((props) => {
   };
 
   return (
-    <form key="form" preventdefault:submit onSubmit$={submit} class={['grid gap-2', props.formClass]}>
+    <form key="form" preventdefault:submit onSubmit$={submit} class={['appear grid gap-2', props.formClass]}>
       {props.multiline ? (
         <textarea ref={field} class="field field-sizing-content min-h-20 resize-none" {...shared} />
       ) : (
